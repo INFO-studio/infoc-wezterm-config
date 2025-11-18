@@ -1,0 +1,604 @@
+export type GradientPreset =
+  | 'Blues'
+  | 'BrBg'
+  | 'BuGn'
+  | 'BuPu'
+  | 'Cividis'
+  | 'Cool'
+  | 'CubeHelixDefault'
+  | 'GnBu'
+  | 'Greens'
+  | 'Greys'
+  | 'Inferno'
+  | 'Magma'
+  | 'OrRd'
+  | 'Oranges'
+  | 'PiYg'
+  | 'Plasma'
+  | 'PrGn'
+  | 'PuBu'
+  | 'PuBuGn'
+  | 'PuOr'
+  | 'PuRd'
+  | 'Purples'
+  | 'Rainbow'
+  | 'RdBu'
+  | 'RdGy'
+  | 'RdPu'
+  | 'RdYlBu'
+  | 'RdYlGn'
+  | 'Reds'
+  | 'Sinebow'
+  | 'Spectral'
+  | 'Turbo'
+  | 'Viridis'
+  | 'Warm'
+  | 'YlGn'
+  | 'YlGnBu'
+  | 'YlOrBr'
+  | 'YlOrRd';
+
+export type EaseFunction =
+  | 'Linear'
+  | 'Ease'
+  | 'EaseInOut'
+  | 'EaseOut'
+  | { CubicBezier: [number, number, number, number] }
+  | 'Constant';
+
+export type HSB = Partial<{
+  hue: number;
+  saturation: number;
+  brightness: number;
+}>;
+
+export type Color =
+  | `${'#' | 'rgb' | 'hsl' | 'hwb' | 'lab' | 'lch'}${string}`
+  | 'aliceblue'
+  | 'antiquewhite'
+  | 'aqua'
+  | 'aquamarine'
+  | 'azure'
+  | 'beige'
+  | 'bisque'
+  | 'black'
+  | 'blanchedalmond'
+  | 'blue'
+  | 'blueviolet'
+  | 'brown'
+  | 'burlywood'
+  | 'cadetblue'
+  | 'chartreuse'
+  | 'chocolate'
+  | 'coral'
+  | 'cornflowerblue'
+  | 'cornsilk'
+  | 'crimson'
+  | 'cyan'
+  | 'darkblue'
+  | 'darkcyan'
+  | 'darkgoldenrod'
+  | 'darkgray'
+  | 'darkgreen'
+  | 'darkgrey'
+  | 'darkkhaki'
+  | 'darkmagenta'
+  | 'darkolivegreen'
+  | 'darkorange'
+  | 'darkorchid'
+  | 'darkred'
+  | 'darksalmon'
+  | 'darkseagreen'
+  | 'darkslateblue'
+  | 'darkslategray'
+  | 'darkslategrey'
+  | 'darkturquoise'
+  | 'darkviolet'
+  | 'deeppink'
+  | 'deepskyblue'
+  | 'dimgray'
+  | 'dimgrey'
+  | 'dodgerblue'
+  | 'firebrick'
+  | 'floralwhite'
+  | 'forestgreen'
+  | 'fuchsia'
+  | 'gainsboro'
+  | 'ghostwhite'
+  | 'gold'
+  | 'goldenrod'
+  | 'gray'
+  | 'green'
+  | 'greenyellow'
+  | 'grey'
+  | 'honeydew'
+  | 'hotpink'
+  | 'indianred'
+  | 'indigo'
+  | 'ivory'
+  | 'khaki'
+  | 'lavender'
+  | 'lavenderblush'
+  | 'lawngreen'
+  | 'lemonchiffon'
+  | 'lightblue'
+  | 'lightcoral'
+  | 'lightcyan'
+  | 'lightgoldenrodyellow'
+  | 'lightgray'
+  | 'lightgreen'
+  | 'lightgrey'
+  | 'lightpink'
+  | 'lightsalmon'
+  | 'lightseagreen'
+  | 'lightskyblue'
+  | 'lightslategray'
+  | 'lightslategrey'
+  | 'lightsteelblue'
+  | 'lightyellow'
+  | 'lime'
+  | 'limegreen'
+  | 'linen'
+  | 'magenta'
+  | 'maroon'
+  | 'mediumaquamarine'
+  | 'mediumblue'
+  | 'mediumorchid'
+  | 'mediumpurple'
+  | 'mediumseagreen'
+  | 'mediumslateblue'
+  | 'mediumspringgreen'
+  | 'mediumturquoise'
+  | 'mediumvioletred'
+  | 'midnightblue'
+  | 'mintcream'
+  | 'mistyrose'
+  | 'moccasin'
+  | 'navajowhite'
+  | 'navy'
+  | 'oldlace'
+  | 'olive'
+  | 'olivedrab'
+  | 'orange'
+  | 'orangered'
+  | 'orchid'
+  | 'palegoldenrod'
+  | 'palegreen'
+  | 'paleturquoise'
+  | 'palevioletred'
+  | 'papayawhip'
+  | 'peachpuff'
+  | 'peru'
+  | 'pink'
+  | 'plum'
+  | 'powderblue'
+  | 'purple'
+  | 'rebeccapurple'
+  | 'red'
+  | 'rosybrown'
+  | 'royalblue'
+  | 'saddlebrown'
+  | 'salmon'
+  | 'sandybrown'
+  | 'seagreen'
+  | 'seashell'
+  | 'sienna'
+  | 'silver'
+  | 'skyblue'
+  | 'slateblue'
+  | 'slategray'
+  | 'slategrey'
+  | 'snow'
+  | 'springgreen'
+  | 'steelblue'
+  | 'tan'
+  | 'teal'
+  | 'thistle'
+  | 'tomato'
+  | 'transparent'
+  | 'turquoise'
+  | 'violet'
+  | 'wheat'
+  | 'white'
+  | 'whitesmoke'
+  | 'yellow'
+  | 'yellowgreen';
+
+export type Length =
+  | number
+  | `${number}px`
+  | `${number}pt`
+  | `${number}cell`
+  | `${number}%`;
+
+export type Gardient = (
+  | {
+      colors: Color[];
+    }
+  | {
+      preset: GradientPreset;
+    }
+) &
+  Partial<{
+    orientation:
+      | 'Vertical'
+      | 'Horizontal'
+      | {
+          Linear: {
+            angle: number;
+          };
+        }
+      | {
+          Radial: {
+            cx: number;
+            cy: number;
+            radius: number;
+          };
+        };
+    interpolation: 'Linear' | 'Basis' | 'CatmullRom';
+    blend: 'Rgb' | 'LinearRgb' | 'Hsv' | 'Oklab';
+    noise: number;
+    segment_size: number;
+    segment_smoothness: number;
+  }>;
+
+export type Font = WeztermFontWithFallbackReturn | WeztermFontReturn;
+
+export type Config = Partial<{
+  // https://wezterm.org/config/lua/config/adjust_window_size_when_changing_font_size.html
+  // Control whether changing the font size adjusts the dimensions of the window (true) or adjusts the number of terminal rows/columns (false). The default is true.
+  adjust_window_size_when_changing_font_size: boolean;
+  // https://wezterm.org/config/lua/config/allow_square_glyphs_to_overflow_width.html
+  // Configures how square symbol glyph's cell is rendered:
+  // - "WhenFollowedBySpace" - (this is the default) deliberately overflow the cell width when the next cell is a space.
+  // - "Always" - overflow the cell regardless of the next cell being a space.
+  // - "Never" - strictly respect the cell width.
+  allow_square_glyphs_to_overflow_width:
+    | 'WhenFollowedBySpace'
+    | 'Always'
+    | 'Never';
+  // https://wezterm.org/config/lua/config/allow_win32_input_mode.html
+  // When set to true, wezterm will honor an escape sequence generated by the Windows ConPTY layer to switch the keyboard encoding to a proprietary scheme that has maximum compatibility with win32 console applications.
+  allow_win32_input_mode: boolean;
+  // https://wezterm.org/config/lua/config/alternate_buffer_wheel_scroll_speed.html
+  // Normally the vertical mouse wheel will scroll the terminal viewport so that different sections of the scrollback are visible.
+  // When an application activates the Alternate Screen Buffer (this is common for "full screen" terminal programs such as pagers and editors), the alternate screen doesn't have a scrollback.
+  // In this mode, if the application hasn't enabled mouse reporting, wezterm will generate Arrow Up/Down key events when the vertical mouse wheel is scrolled.
+  // The alternate_buffer_wheel_scroll_speed specifies how many arrow key presses are generated by a single scroll wheel "tick".
+  // The default for this value is 3, which means that a single wheel up tick will appear to the application as though the user pressed arrow up three times in quick succession.
+  // In versions of wezterm prior to this configuration option being available, the behavior was the same except that the effective value of this option was always 1.
+  alternate_buffer_wheel_scroll_speed: number;
+  // https://wezterm.org/config/lua/config/animation_fps.html
+  // This setting controls the maximum frame rate used when rendering easing effects for blinking cursors, blinking text and visual bell.
+  // Setting it larger will result in smoother easing effects but will increase GPU utilization.
+  animation_fps: number;
+  // https://wezterm.org/config/lua/config/anti_alias_custom_block_glyphs.html
+  // Control whether custom_block_glyphs are rendered using anti-aliasing or not. Anti-aliasing makes lines look smoother but may not look so nice at smaller font sizes.
+  anti_alias_custom_block_glyphs: number;
+  // https://wezterm.org/config/lua/config/audible_bell.html
+  // When the BEL ascii sequence is sent to a pane, the bell is "rung" in that pane.
+  audible_bell: 'SystemBeep' | 'Disabled';
+  // https://wezterm.org/config/lua/config/automatically_reload_config.html
+  // When true (the default), watch the config file and reload it automatically when it is detected as changing. When false, you will need to manually trigger a config reload with a key bound to the action ReloadConfiguration.
+  automatically_reload_config: boolean;
+  // https://wezterm.org/config/lua/config/background.html
+  // The background config option allows you to compose a number of layers to produce the background content in the terminal.
+  // Layers can be image files, gradients or solid blocks of color. Layers composite over each other based on their alpha channel. Images in layers can be made to fill the viewport or to tile, and also to scroll with optional parallax as the viewport is scrolled.
+  background: ({
+    source:
+      | {
+          File: string;
+          speed?: number;
+        }
+      | {
+          Gradient: Gardient;
+        }
+      | {
+          Color: Color;
+        };
+  } & Partial<{
+    attachment:
+      | 'Fixed'
+      | 'Scroll'
+      | {
+          Parallax: number;
+        };
+    repeat_x: 'Repeat' | 'Mirror' | 'NoRepeat';
+    repeat_x_size: number | `${number}%` | `${number}cell`;
+    repeat_y: 'Repeat' | 'Mirror' | 'NoRepeat';
+    repeat_y_size: number | `${number}%` | `${number}cell`;
+    vertical_align: 'Top' | 'Middle' | 'Bottom';
+    vertical_offset: number | `${number}%` | `${number}cell`;
+    horizontal_align: 'Left' | 'Center' | 'Right';
+    horizontal_offset: number | `${number}%` | `${number}cell`;
+    opacity: number;
+    hsb: HSB;
+    height: 'Cover' | 'Contain' | number | `${number}%` | `${number}cell`;
+    width: 'Cover' | 'Contain' | number | `${number}%` | `${number}cell`;
+  }>)[];
+  // https://wezterm.org/config/lua/config/bold_brightens_ansi_colors.html
+  // When true (the default), PaletteIndex 0-7 are shifted to bright when the font intensity is bold.
+  bold_brightens_ansi_colors: boolean | 'No' | 'BrightAndBold' | 'BrightOnly';
+  // https://wezterm.org/config/lua/config/bypass_mouse_reporting_modifiers.html
+  // If an application has enabled mouse reporting mode, mouse events are sent directly to the application, and do not get routed through the mouse assignment logic.
+  bypass_mouse_reporting_modifiers: 'SHIFT' | 'ALT';
+  // https://wezterm.org/config/lua/config/canonicalize_pasted_newlines.html
+  // Controls whether pasted text will have newlines normalized.
+  canonicalize_pasted_newlines:
+    | boolean
+    | 'None'
+    | 'LineFeed'
+    | 'CarriageReturn'
+    | 'CarriageReturnAndLine';
+  // https://wezterm.org/config/lua/config/cell_width.html
+  // Scales the computed cell width to adjust the spacing between successive cells of text.
+  cell_width: number;
+  // https://wezterm.org/config/lua/config/cell_widths.html
+  // The character width recommended by the Unicode standard is occasionally inconsistent and may not align with linguistic tradition.
+  cell_widths: { first: number; last: number; width: number }[];
+  // https://wezterm.org/config/lua/config/char_select_bg_color.html
+  // Specifies the background color used by CharSelect.
+  char_select_bg_color: string;
+  // https://wezterm.org/config/lua/config/char_select_fg_color.html
+  // Specifies the text color used by CharSelect.
+  char_select_fg_color: string;
+  char_select_font: Font;
+  char_select_font_size: number;
+  check_for_updates: boolean;
+  check_for_updates_interval_seconds: number;
+  clean_exit_codes: number[];
+  color_schemes: any;
+  colors: any;
+  command_palette_bg_color: string;
+  command_palette_fg_color: string;
+  command_palette_font: Font;
+  command_palette_font_size: number;
+  command_palette_rows: number;
+  cursor_blink_ease_in: EaseFunction;
+  cursor_blink_ease_out: EaseFunction;
+  cursor_blink_rate: number;
+  cursor_thickness: Length;
+  custom_block_glyphs: boolean;
+  daemon_options: {
+    stdout: string;
+    stderr: string;
+    pid_file: string;
+  };
+  debug_key_events: boolean;
+  default_cursor_style:
+    | 'SteadyBlock'
+    | 'BlinkingBlock'
+    | 'SteadyUnderline'
+    | 'BlinkingUnderline'
+    | 'SteadyBar'
+    | 'BlinkingBar';
+  default_cwd: string;
+  default_domain: string;
+  default_gui_startup_args: string[];
+  default_mux_server_domain: string;
+  default_prog: string[];
+  default_ssh_auth_sock: any;
+  default_workspace: string;
+  detect_password_input: boolean;
+  disable_default_mouse_bindings: boolean;
+  disable_default_quick_select_patterns: boolean;
+  display_pixel_geometry: 'RGB' | 'BGR';
+  dpi: number;
+  enable_csi_u_key_encoding: boolean;
+  enable_kitty_keyboard: boolean;
+  enable_scroll_bar: boolean;
+  enable_tab_bar: boolean;
+  enable_wayland: boolean;
+  exit_behavior: 'Close' | 'Hold' | 'CloseOnCleanExit';
+  exit_behavior_messaging: 'Verbose' | 'Brief' | 'Terse' | 'None';
+  font: Font;
+  font_antialias: 'Greyscale' | 'None' | 'Subpixel';
+  font_dirs: string[];
+  font_hinting: 'Full' | 'None' | 'Vertical' | 'VerticalSubpixel';
+  font_locator: any;
+  font_rasterizer: 'FreeType';
+  font_rules: any[];
+  font_shaper: 'Harfbuzz';
+  font_size: number;
+  force_reverse_video_cursor: boolean;
+  foreground_text_hsb: HSB;
+  freetype_interpreter_version: 35 | 38 | 40;
+  freetype_load_flags:
+    | 'DEFAULT'
+    | 'NO_HINTING'
+    | 'NO_BITMAP'
+    | 'FORCE_AUTOHINT'
+    | 'MONOCHROME'
+    | 'NO_AUTOHINT'
+    | string;
+  freetype_load_target:
+    | 'Normal'
+    | 'Light'
+    | 'Mono'
+    | 'HorizontalLcd'
+    | 'VerticalLcd';
+  freetype_pcf_long_family_names: boolean;
+  freetype_render_target:
+    | 'Normal'
+    | 'Light'
+    | 'Mono'
+    | 'HorizontalLcd'
+    | 'VerticalLcd';
+  front_end: 'OpenGL' | 'Software' | 'WebGpu';
+  harfbuzz_features: any;
+  hide_mouse_cursor_when_typing: boolean;
+  hide_tab_bar_if_only_one_tab: boolean;
+  hyperlink_rules: any[];
+  ime_preedit_rendering: 'Builtin' | 'System';
+  initial_cols: number;
+  initial_rows: number;
+  integrated_title_button_alignment: 'Right' | 'Left';
+  integrated_title_button_color: 'Auto' | string;
+  integrated_title_button_style: 'Windows' | 'Gnome' | 'MacOsNative';
+  integrated_title_buttons: ('Hide' | 'Maximize' | 'Close')[];
+  kde_window_background_blur: boolean;
+  key_map_preference: 'Mapped' | 'Physical';
+  key_tables: any;
+  launch_menu: any;
+  launcher_alphabet: string;
+  line_height: number;
+  log_unknown_escape_sequences: boolean;
+  macos_forward_to_ime_modifier_mask: any;
+  macos_fullscreen_extend_behind_notch: boolean;
+  macos_window_background_blur: number;
+  max_fps: number;
+  min_scroll_bar_height:
+    | `${number}px`
+    | `${number}pt`
+    | `${number}cell`
+    | `${number}%`;
+  mouse_wheel_scrolls_tabs: boolean;
+  mux_enable_ssh_agent: boolean;
+  mux_env_remove: string[];
+  native_macos_fullscreen_mode: boolean;
+  normalize_output_to_unicode_nfc: boolean;
+  notification_handling:
+    | 'AlwaysShow'
+    | 'NeverShow'
+    | 'SuppressFromFocusedPane'
+    | 'SuppressFromFocusedTab'
+    | 'SuppressFromFocusedWindow';
+  pane_focus_follows_mouse: boolean;
+  pane_select_font: any;
+  prefer_egl: boolean;
+  prefer_to_spawn_tabs: boolean;
+  quick_select_alphabet: string;
+  quick_select_patterns: string[];
+  quick_select_remove_styling: boolean;
+  quit_when_all_windows_are_closed: boolean;
+  quote_dropped_files:
+    | 'None'
+    | 'SpacesOnly'
+    | 'Posix'
+    | 'Windows'
+    | 'WindowsAlwaysQuoted';
+  reverse_video_cursor_min_contrast: number;
+  scroll_to_bottom_on_input: boolean;
+  scrollback_lines: number;
+  selection_word_boundary: string;
+  serial_ports: any[];
+  set_environment_variables: any;
+  show_close_tab_button_in_tabs: boolean;
+  show_new_tab_button_in_tab_bar: boolean;
+  show_tab_index_in_tab_bar: boolean;
+  show_tabs_in_tab_bar: boolean;
+  show_update_window: boolean;
+  skip_close_confirmation_for_processes_named: string[];
+  ssh_backend: 'Ssh2' | 'LibSsh';
+  ssh_domains: any;
+  status_update_interval: number;
+  strikethrough_position: Length;
+  swallow_mouse_click_on_pane_focus: boolean;
+  swallow_mouse_click_on_window_focus: boolean;
+  swap_backspace_and_delete: boolean;
+  switch_to_last_active_tab_when_closing_tab: boolean;
+  tab_and_split_indices_are_zero_based: boolean;
+  tab_bar_at_bottom: boolean;
+  tab_bar_style: any;
+  tab_max_width: number;
+  term: any;
+  text_blink_ease_in: EaseFunction;
+  text_blink_ease_out: EaseFunction;
+  text_blink_rapid_ease_in: EaseFunction;
+  text_blink_rapid_ease_out: EaseFunction;
+  text_blink_rate: number;
+  text_blink_rate_rapid: number;
+  text_min_contrast_ratio: any;
+  tiling_desktop_environments: any[];
+  tls_clients: any;
+  tls_servers: any;
+  treat_east_asian_ambiguous_width_as_wide: boolean;
+  treat_left_ctrlalt_as_altgr: boolean;
+  ui_key_cap_rendering:
+    | 'UnixLong'
+    | 'Emacs'
+    | 'AppleSymbols'
+    | 'WindowsLong'
+    | 'WindowsSymbols';
+  ulimit_nofile: any;
+  ulimit_nproc: any;
+  underline_position: Length;
+  underline_thickness: Length;
+  unicode_version: number;
+  unix_domains: any;
+  unzoom_on_switch_pane: boolean;
+  use_cap_height_to_scale_fallback_fonts: boolean;
+  use_fancy_tab_bar: boolean;
+  use_ime: boolean;
+  use_resize_increments: boolean;
+  visual_bell: Partial<{
+    fade_in_duration_ms: number;
+    fade_out_duration_ms: number;
+    fade_in_function: EaseFunction;
+    fade_out_function: EaseFunction;
+    target: 'BackgroundColor' | 'CursorColor';
+  }>;
+  warn_about_missing_glyphs: boolean;
+  webgpu_force_fallback_adapter: boolean;
+  webgpu_power_preference: 'LowPower' | 'HighPerformance';
+  webgpu_preferred_adapter: Partial<{
+    backend: 'Vulkan' | 'Gl';
+    device: number;
+    device_type: 'DescreteGpu' | 'Cpu' | 'Other';
+    driver: string;
+    driver_info: string;
+    name: string;
+    vendor: number;
+  }>;
+  win32_acrylic_accent_color: string;
+  win32_system_backdrop: 'Auto' | 'Disable' | 'Acrylic' | 'Mica' | 'Tabbed';
+  window_background_opacity: number;
+  window_background_gradient: Gardient;
+  window_close_confirmation: 'AlwaysPrompt' | 'NeverPrompt';
+  window_content_alignment: Partial<{
+    horizontal: 'Left' | 'Center' | 'Right';
+    vertical: 'Top' | 'Center' | 'Bottom';
+  }>;
+  window_decorations:
+    | 'TITLE | RESIZE'
+    | 'INTEGRATED_BUTTONS | RESIZE'
+    | 'NONE'
+    | 'TITLE'
+    | 'RESIZE';
+  window_frame: Partial<{
+    inactive_titlebar_bg: Color;
+    active_titlebar_bg: Color;
+    inactive_titlebar_fg: Color;
+    active_titlebar_fg: Color;
+    inactive_titlebar_border_bottom: Color;
+    active_titlebar_border_bottom: Color;
+    button_fg: Color;
+    button_bg: Color;
+    button_hover_fg: Color;
+    button_hover_bg: Color;
+    border_left_width: Length;
+    border_right_width: Length;
+    border_bottom_height: Length;
+    border_top_height: Length;
+    border_left_color: Color;
+    border_right_color: Color;
+    border_bottom_color: Color;
+    border_top_color: Color;
+    font: Font;
+    font_size: 12;
+  }>;
+  window_padding: Partial<{
+    left: Length;
+    right: Length;
+    top: Length;
+    bottom: Length;
+  }>;
+  wsl_domains: Partial<{
+    name: string;
+    distribution: string;
+    username: string;
+    default_cwd: string;
+    default_prog: string[];
+  }>[];
+  xim_im_name: string;
+}>;
